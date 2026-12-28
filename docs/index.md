@@ -49,7 +49,7 @@ docker compose exec crackme bash -c '\
 | 01 | [Easy Strings](challenges/01-easy-strings.md) | Facile | `strings` |
 | 02 | [Easy XOR](challenges/02-easy-xor.md) | Facile | XOR |
 | 03 | [Medium strcmp](challenges/03-medium-strcmp.md) | Moyen | `gdb`, `strcmp` |
-| 04 | [Hook The Game](04-hook-the-game.md) | Moyen | Reverse / Hook |
+| 04 | [Hook The Game](challenges/04-hook-the-game.md) | Moyen | Reverse / Hook |
 
 ## Licence
 

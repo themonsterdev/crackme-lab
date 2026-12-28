@@ -48,7 +48,6 @@ nav:
       - Règles & éthique: ethics.md
   - Démarrage:
       - Guide rapide: getting-started.md
-      - Environnement Docker & QEMU: docker-qemu.md
       - Outils de reverse: tools.md
   - Challenges:
       - challenges/index.md

@@ -30,4 +30,4 @@ Solutions détaillées des défis. À lire **après** avoir cherché.
 ## Voir aussi
 
 - Liste des énoncés : [Challenges](../challenges/index.md).
-- Prérequis et conteneur : [Guide rapide](../getting-started.md) et [Environnement Docker & QEMU](../docker-qemu.md).
+- Prérequis et conteneur : [Guide rapide](../getting-started.md).
