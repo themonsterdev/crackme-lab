@@ -1,35 +1,20 @@
-CC      := clang
+CC      := gcc
 NASM    := nasm
 CFLAGS  := -O0 -Wall
-
-UNAME_S := $(shell uname -s)
-ifeq ($(UNAME_S),Darwin)
-    ASM_FMT := macho64
-    SDK     := $(shell xcrun --show-sdk-path)
-    ASM_LD  := $(CC) -arch x86_64 -nostdlib \
-               -Wl,-e,_start \
-               -Wl,-syslibroot,$(SDK) \
-               -Wl,-lSystem
-else
-    ASM_FMT := elf64
-    ASM_LD  := ld
-endif
 
 BUILD   := build
 BIN     := bin
 
-# Binaires finaux
 BINS := \
 	$(BIN)/01-easy-strings \
 	$(BIN)/02-easy-xor \
 	$(BIN)/03-medium-strcmp \
-	$(BIN)/04-hard-asm-check
+	$(BIN)/04-hook-the-game
 
-.PHONY: all clean
+.PHONY: all clean docker-build docker-test
 
 all: $(BINS)
 
-# Création des dossiers
 $(BUILD) $(BIN):
 	mkdir -p $@
 
@@ -46,11 +31,25 @@ $(BIN)/03-medium-strcmp: challenges/03-medium-strcmp/chall.c | $(BIN)
 	$(CC) $(CFLAGS) -o $@ $<
 
 # --- 04 ---
-$(BIN)/04-hard-asm-check: $(BUILD)/04-hard-asm-check.o | $(BIN)
-	$(ASM_LD) $< -o $@
-
-$(BUILD)/04-hard-asm-check.o: challenges/04-hard-asm-check/chall_macos.asm | $(BUILD)
-	$(NASM) -f $(ASM_FMT) $< -o $@
+$(BIN)/04-hook-the-game: challenges/04-hook-the-game/game.c | $(BIN)
+	$(CC) $(CFLAGS) -o $@ $<
 
 clean:
 	rm -rf $(BUILD) $(BIN)
+
+docker-setup:
+	docker compose up -d --build
+
+docker-build: docker-setup
+	docker compose exec crackme bash -c "make clean && make"
+
+docker-test: docker-setup
+	docker compose exec crackme bash -c '\
+		./bin/01-easy-strings super_secret_123 && \
+		./bin/02-easy-xor xor_secret && \
+		./bin/03-medium-strcmp gdb_master_42'
+
+test: all
+	./bin/01-easy-strings super_secret_123 && \
+	./bin/02-easy-xor xor_secret && \
+	./bin/03-medium-strcmp gdb_master_42

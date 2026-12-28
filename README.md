@@ -8,14 +8,47 @@ Material.
 La doc complète est publiée sur GitHub Pages :
 https://themonsterdev.github.io/crackme-lab/
 
-## Test rapide
+## Démarrage rapide
+
+### Mac OS
 
 ```bash
+# Compiler les challenges
 make
-./bin/01-easy-strings <secret>
-./bin/02-easy-xor <secret>
-./bin/03-medium-strcmp <secret>
-./bin/04-hard-asm-check <secret>
+
+# Tester tous les défis
+make test
+
+# Tester un défi
+./bin/01-easy-strings super_secret_123
+```
+
+### Docker
+
+```bash
+# Construire l'image (compile tout dans le conteneur)
+make docker-setup
+
+# Compiler les challenges
+make docker-build
+
+# Tester tous les défis
+make docker-test
+
+# Tester un défi
+docker compose exec crackme bash -c "bin/01-easy-strings super_secret_123"
+
+# Lancer un shell dans le conteneur (pour explorer)
+docker compose exec crackme bash
+
+# Tester le hook (défi 05)
+docker compose exec crackme bash -c '\
+    cd challenges/04-hook-the-game && \
+    mkdir -p ../../bin ../../build && \
+    gcc -O0 -o ../../bin/04-hook-the-game game.c && \
+    gcc -O0 -o ../../bin/ptrace_hook ptrace_hook.c && \
+    cd ../../ && \
+    ./bin/ptrace_hook ./bin/04-hook-the-game'
 ```
 
 Chaque commande doit afficher `OK`.

@@ -1,0 +1,9 @@
+build/
+bin/
+site/
+.git/
+*.o
+.DS_Store
+.venv/
+venv/
+__pycache__/

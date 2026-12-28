@@ -3,8 +3,7 @@
 ## Méthode
 
 ```bash
-cd challenges/01-easy-strings
-strings chall | grep -i -E 'pass|secret|flag'
+strings bin/01-easy-strings | grep -i -E 'pass|secret|flag'
 ```
 
 On voit apparaître `super_secret_123`.
@@ -12,7 +11,7 @@ On voit apparaître `super_secret_123`.
 ## Vérification
 
 ```bash
-./chall super_secret_123
+docker compose exec crackme bash -c "./bin/01-easy-strings super_secret_123"
 # OK
 ```
 

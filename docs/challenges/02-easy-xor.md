@@ -10,7 +10,7 @@ Le binaire `chall` compare ton entrée à une chaîne transformée par XOR.
 Retrouve le mot de passe original.
 
 ```bash
-./chall <mot_de_passe>
+docker compose exec crackme bash -c "./bin/02-easy-xor <mot_de_passe>"
 ```
 
 ## Indice
@@ -19,7 +19,7 @@ La constante `0x42` apparaît dans le code. Le XOR est son propre inverse.
 
 ## Fichiers
 
-- `challenges/02-easy-xor/chall`
+- `bin/02-easy-xor`
 - `challenges/02-easy-xor/chall.c`
 
 ## Vérification

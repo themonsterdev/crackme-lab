@@ -6,11 +6,11 @@
 
 ## Énoncé
 
-Le binaire `chall` compare ton entrée à un mot de passe stocké en mémoire.
+Le binaire `bin/03-medium-strcmp` compare ton entrée à un mot de passe stocké en mémoire.
 Retrouve-le.
 
 ```bash
-./chall <mot_de_passe>
+./bin/03-medium-strcmp <mot_de_passe>
 ```
 
 ## Indice
@@ -19,7 +19,7 @@ Pose un point d'arrêt sur `strcmp` et lis le second argument (`$rsi`).
 
 ## Fichiers
 
-- `challenges/03-medium-strcmp/chall`
+- `bin/03-medium-strcmp`
 - `challenges/03-medium-strcmp/chall.c`
 
 ## Vérification

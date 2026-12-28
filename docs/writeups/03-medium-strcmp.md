@@ -5,7 +5,7 @@
 On lance `gdb` et on pose un point d'arrêt sur `strcmp` :
 
 ```bash
-gdb ./chall
+gdb ./bin/03-medium-strcmp
 (gdb) break strcmp
 (gdb) run test
 (gdb) x/s $rsi

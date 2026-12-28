@@ -1,0 +1,16 @@
+services:
+  crackme:
+    platform: linux/amd64
+    image: crackme-lab:dev
+    build:
+      context: .
+    volumes:
+      - .:/work
+    working_dir: /work
+    cap_add:
+      - SYS_PTRACE
+    security_opt:
+      - seccomp:unconfined
+    stdin_open: true
+    tty: true
+    command: /bin/bash

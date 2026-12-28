@@ -9,7 +9,7 @@
 Le binaire `chall` demande un mot de passe. Trouve-le.
 
 ```bash
-./chall <mot_de_passe>
+docker compose exec crackme bash -c "./bin/01-easy-strings <mot_de_passe>"
 ```
 
 Si le mot de passe est correct, le binaire affiche `OK`.
@@ -20,7 +20,7 @@ Les chaînes de caractères du binaire peuvent contenir des informations utiles.
 
 ## Fichiers
 
-- `challenges/01-easy-strings/chall`
+- `bin/01-easy-strings`
 - `challenges/01-easy-strings/chall.c`
 
 ## Vérification
