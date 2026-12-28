@@ -1,0 +1,57 @@
+site_name: crackme-lab
+site_description: Challenges CrackMe de difficulté progressive
+site_url: https://themonsterdev.github.io/crackme-lab/
+repo_url: https://github.com/themonsterdev/crackme-lab
+repo_name: themonsterdev/crackme-lab
+
+theme:
+  name: material
+  language: fr
+  palette:
+    - scheme: slate
+      primary: deep purple
+      accent: cyan
+      toggle:
+        icon: material/brightness-4
+        name: Passer en clair
+    - scheme: default
+      primary: deep purple
+      accent: cyan
+      toggle:
+        icon: material/brightness-7
+        name: Passer en sombre
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+
+nav:
+  - Accueil: index.md
+  - Démarrage: getting-started.md
+  - Challenges:
+      - challenges/index.md
+      - 01 — Easy Strings: challenges/01-easy-strings.md
+      - 02 — Easy XOR: challenges/02-easy-xor.md
+      - 03 — Medium strcmp: challenges/03-medium-strcmp.md
+      - 04 — Hard ASM Check: challenges/04-hard-asm-check.md
+  - Write-ups:
+      - writeups/index.md
+      - 01 — Easy Strings: writeups/01-easy-strings.md
+      - 02 — Easy XOR: writeups/02-easy-xor.md
+      - 03 — Medium strcmp: writeups/03-medium-strcmp.md
+      - 04 — Hard ASM Check: writeups/04-hard-asm-check.md
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - toc:
+      permalink: true
